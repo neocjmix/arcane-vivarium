@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#171812" />
+    <title>Living Jar · Arcane Vivarium</title>
+    <link rel="icon" href="data:," />
+    <style>html,body{color:#f9f7ec;background:#171812;width:100%;height:100%;margin:0;overflow:hidden}body{overscroll-behavior:none;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;font:14px/1.45 Apple SD Gothic Neo,Malgun Gothic,Arial,sans-serif}[hidden]{display:none!important}canvas{touch-action:none;cursor:grab;-webkit-user-drag:none;outline:none;width:100%;height:100%;display:block;position:absolute;inset:0}canvas:active{cursor:grabbing}button{bottom:calc(22px + env(safe-area-inset-bottom));min-width:46px;min-height:46px;font:inherit;letter-spacing:-.015em;color:inherit;cursor:pointer;appearance:none;touch-action:manipulation;background:linear-gradient(160deg,#292c22c9,#131612c9);border:1px solid #ffffef50;border-radius:32px;justify-content:center;align-items:center;padding:0;font-weight:550;transition:background-color .2s,opacity .25s;display:flex;position:fixed;box-shadow:inset 0 1px 1px #ffffed1a,0 3px 15px #150f0821}button>*{pointer-events:none}button:active{background-color:#100f0deb}@media (hover:hover){button:hover{background-color:#161812b8}}button:focus-visible{outline-offset:3px;outline:2px solid #fff}#reset{right:calc(22px + env(safe-area-inset-right))}#observe{top:calc(18px + env(safe-area-inset-top));right:calc(18px + env(safe-area-inset-right));gap:8px;padding:0 15px 0 12px;font-size:13px;transition:none;bottom:auto}#observe[aria-pressed=true]{color:#222b1f;background:#f1f4e4ef;border-color:#ffffef9c}#observe[aria-pressed=true] circle{fill:currentColor}#tour{white-space:nowrap;gap:10px;padding:0 17px;left:50%;transform:translate(-50%)}#tour .time{color:#e5e4d9;border-left:1px solid #ffffef45;padding-left:10px;font-size:12px;font-weight:450}#tour .stop,#tour[data-playing] .time,#tour[data-playing] .play{display:none}#tour[data-playing]{gap:13px;padding:0 10px 0 18px}#tour[data-playing] .stop{display:block}#track{transform-origin:50%;transform:rotate(-90deg)}#mark{pointer-events:none;width:0;height:0;position:fixed;top:0;left:0}#mark:before,#mark:after{content:"";box-sizing:border-box;border:1px solid #fffdf0ed;border-radius:100%;width:52px;height:52px;margin:-26px;position:absolute;box-shadow:0 0 4px #15150b66,inset 0 0 4px #15150b66}#mark[data-action=press]{opacity:.82}#mark:after{animation:1.48s ease-out infinite ripple}#mark[data-action=tap]:after,#mark[data-action=press]:after{display:none}#mark[data-action=tap]:before{animation:.37s ease-out both contact}#mark[data-action=press]:before{animation:.58s ease-in-out both hold}@keyframes ripple{0%{opacity:.83;transform:scale(1)}to{opacity:0;transform:scale(1.62)}}@keyframes contact{0%{transform:scale(1)}40%{background:#fff4d340;transform:scale(.68)}to{opacity:0;transform:scale(1.36)}}@keyframes hold{45%{transform:scale(.7)}to{opacity:0;transform:scale(1.6)}}#status{text-align:center;color:#e5e8d7;width:min(13em,78vw);padding:0 0 1rem;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%)}#status svg{margin:0 auto 12px;display:block}#status:has(svg):before{content:"";background:#ffffff21;border-radius:2px;height:2px;position:absolute;inset:auto 0 0}#status:has(svg):after{content:"";background:#ffffff21;border-radius:2px;height:2px;position:absolute;inset:auto 0 0}#status:has(svg):after{transform-origin:0;transform:scaleX(var(--loaded,0));background:#d3e3bb;transition:transform .25s}@media (height<=520px){button{bottom:calc(10px + env(safe-area-inset-bottom))}#observe{top:calc(10px + env(safe-area-inset-top))}#tour{left:calc(18px + env(safe-area-inset-left));transform:none}}@media (prefers-reduced-motion:reduce){button{transition:none}#mark:after{display:none}#mark:before{animation:none!important}}</style>
+    <script type="module" crossorigin src="./assets/index-DVNFAdVS.js"></script>
+  </head>
+  <body>
+    <canvas
+      tabindex="0" draggable="false"
+      aria-label="유리병 속 이끼 정원. 드래그로 회전하고 휠이나 두 손가락으로 확대합니다. 짧게 눌러 초점을 맞추거나, 유리를 길게 누르고 문질러 물방울을 움직입니다. 두 번 누르면 처음 시점으로 돌아갑니다. 방향키와 더하기, 빼기, Home 키도 사용할 수 있습니다."
+    ></canvas>
+    <div id="mark" hidden aria-hidden="true"></div>
+    <button id="observe" hidden aria-pressed="false" title="유리의 결로와 렌즈 흐림을 끄거나 켭니다">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="1.65" stroke-linecap="round" aria-hidden="true">
+        <path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3m-8 0H5a2 2 0 0 1-2-2v-3" />
+        <circle cx="12" cy="12" r="4.35" />
+      </svg>
+      관찰 모드
+    </button>
+    <button id="reset" hidden aria-label="처음 시점으로" title="처음 시점으로 (R)">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 9a8.5 8.5 0 1 1 0 6 M4 3.5V9h5.5" />
+      </svg>
+    </button>
+    <button id="tour" hidden aria-label="정원 투어 시작">
+      <svg class="play" width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true">
+        <path d="M2 3Q2 .7 4.1 2L12 6.6Q14 8 12 9.4L4.1 14Q2 15.3 2 13Z"/>
+      </svg>
+      <span id="cue" aria-live="polite">정원 투어</span>
+      <span class="time"></span>
+      <svg class="stop" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor"
+        stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <circle cx="13" cy="13" r="11.5" opacity=".26" />
+        <circle id="track" cx="13" cy="13" r="11.5" pathLength="100" stroke-dasharray="100" />
+        <path d="M9.5 9.5l7 7m-7 0l7-7"/>
+      </svg>
+    </button>
+    <div role="status" id="status">
+      <svg width="40" height="46" viewBox="0 0 40 46" fill="none" aria-hidden="true">
+        <path d="M20 3C17 11 6 19 6 28a14 14 0 1 0 28 0C34 19 23 11 20 3Z"
+          fill="#c9e6d00c" stroke="#d3e3bb" stroke-width="1.3"/>
+        <path d="M10 28q0-4 4-8m6 18q7 0 9.5-6" stroke="currentColor"
+          stroke-width="1.6" opacity=".9" stroke-linecap="round"/>
+        <circle cx="15.5" cy="32.5" r="1.3" fill="currentColor" opacity=".56"/>
+      </svg>
+      정원을 여는 중…
+    </div>
+  </body>
+</html>
