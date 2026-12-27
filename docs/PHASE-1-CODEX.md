@@ -1,16 +1,17 @@
 # Phase 1 구현 착수용 Codex 프롬프트
 
-Phase 0에서 Living Jar를 만들던 원본 개발 작업 공간에서 아래 블록을 실행한다. 기획서와 테스트는 [v1.1 기준 커밋](https://github.com/neocjmix/arcane-vivarium/tree/36a4f48f89b0b1595aff2909b2e7326d17772706)에 고정했다. 배포용 정적 파일만 있는 환경에서는 원본 확인이 먼저다.
+Phase 0에서 Living Jar를 만들던 원본 개발 작업 공간에서 아래 블록을 실행한다. 기획서와 테스트는 [기획 저장소의 main](https://github.com/neocjmix/arcane-vivarium/tree/main)을 기준으로 한다. 배포용 정적 파일만 있는 환경에서는 원본 확인이 먼저다.
 
 ```text
 Arcane Vivarium의 Phase 1 “The First Garden”을 기존 Living Jar 원본에서 구현하라. 사용자가 한 병을 꾸미고 감상하다가 스스로 다시 고치고 싶어지는지를 검증한다. 계획을 작성한 뒤 실제 구현과 가능한 검증까지 자율적으로 진행하라.
 
 기획 저장소 https://github.com/neocjmix/arcane-vivarium
-기획 커밋 36a4f48f89b0b1595aff2909b2e7326d17772706
+기획 브랜치 main
+착수 시 위 저장소의 최신 main을 가져와 커밋 SHA를 기록하고, 해당 커밋의 문서와 테스트를 한 세트로 사용하라.
 
-현재 작업 트리를 보존하라. 먼저 Git 상태, 원격, 브랜치, worktree와 원본 소스·에셋·셰이더·생성 스크립트·잠금 파일을 확인하라. 기획과 원본의 이력이 다르면 기획 커밋을 별도로 읽고 필요한 명세와 검사만 가져와라. 원본 개발 브랜치에서 별도 작업 브랜치를 만들어라. 기존 변경을 버리거나 배포 전용 living-jar-web을 수정하지 마라.
+현재 작업 트리를 보존하라. 먼저 Git 상태, 원격, 브랜치, worktree와 원본 소스·에셋·셰이더·생성 스크립트·잠금 파일을 확인하라. 기획과 원본의 이력이 다르면 기획 저장소의 main을 별도 경로에서 읽고 필요한 명세와 검사만 가져와라. 원본 개발 브랜치에서 별도 작업 브랜치를 만들어라. 기존 변경을 버리거나 배포 전용 living-jar-web을 수정하지 마라.
 
-기획 커밋의 AGENTS.md, README.md, docs/PHASE-1.md, docs/PHASE-1-IMPLEMENTATION.md, docs/PHASE-1-ACCEPTANCE.md 순서로 읽어라. docs/PHASE-0-CLOSEOUT.md와 docs/ART-DIRECTION.md에서 품질 기준과 원본 빌드를 확인하라. 과거 기획과 로드맵은 이번 구현 범위에서 제외한다.
+기록한 main 커밋에서 AGENTS.md, README.md, docs/PHASE-1.md, docs/PHASE-1-IMPLEMENTATION.md, docs/PHASE-1-ACCEPTANCE.md 순서로 읽어라. docs/PHASE-0-CLOSEOUT.md와 docs/ART-DIRECTION.md에서 품질 기준과 원본 빌드를 확인하라. 과거 기획과 로드맵은 이번 구현 범위에서 제외한다.
 
 1. G0에서 원본을 빌드하고 기준 화면·입력·성능을 기록하라. 원본을 끝내 찾지 못하면 접근 가능한 위치와 이력을 확인하고 독립 검사를 마친 뒤 필요한 자료와 복구 방법을 구체적으로 보고하라. 배포 번들 수정이나 새 엔진으로의 재작성은 하지 마라.
 2. G1에서 작은 돌 하나를 B에 놓고 F로 옮긴 뒤 제거하라. 접지·그림자·식생과 캐시 복원을 같은 구도로 비교한 뒤 G2~G4를 진행하라.
