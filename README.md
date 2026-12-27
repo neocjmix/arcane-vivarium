@@ -10,6 +10,7 @@
 
 | 먼저 읽을 문서 | 내용 |
 |---|---|
+| [Codex 구현 프롬프트](docs/PHASE-1-CODEX.md) | 기존 Living Jar 개발 작업 공간에서 구현을 시작할 때 사용 |
 | [플레이 규칙](docs/PHASE-1.md) | 첫 1분, 편집 범위, 보류 사항, 완료 기준 |
 | [개발 명세](docs/PHASE-1-IMPLEMENTATION.md) | 상태·명령, 입력, 렌더링, 시계와 구현 순서 |
 | [사용자 시나리오와 인수 테스트](docs/PHASE-1-ACCEPTANCE.md) | 자동 검사와 브라우저 검수 절차, 판정 방법 |
