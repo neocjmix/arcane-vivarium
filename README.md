@@ -2,36 +2,30 @@
 
 > 작은 마법 비바리움에서 시작해 하나의 세계를 창조하는 게임.
 
-## Status: Phase 0 closed · Phase 1 preparation
+## Phase 1 — The First Garden
 
-**Minimal Scope, Extreme Fidelity.**
+플레이어가 이끼와 작은 돌, 어린 고사리로 유리병 속 네 구역을 꾸민다. 슬라임은 어느 곳에 무엇을 두었는지에 따라 기울거나 몸을 낮추거나 길게 뻗는다. 한 병과 한 마리의 매크로 품질을 유지한다.
 
-첫 릴리즈는 게임 MVP가 아니다. 실사 매크로 사진에 가까운 미니어처 비바리움을 브라우저에서 실시간으로 렌더링하는 단일 장면의 비주얼 데모다. 평범한 유리병, 이끼, 흙, 바위, 작은 생물 하나에 집중한다.
+2026-12-27 · Phase 0 종료. Phase 1 개발 명세와 참조 모델을 준비했다. 이 브랜치에는 기획과 검증 도구가 있다. 원본 앱 소스의 위치와 재현 빌드는 [인계 목록](docs/PHASE-0-CLOSEOUT.md)에서 추적한다. [Living Jar 공개 데모](https://living-jar-production.up.railway.app/)는 Phase 0 버전이다.
 
-Phase 0 종료(2026-12-27 사용자 선언). [공개 데모](https://living-jar-production.up.railway.app/)는 보존한다. 개발 원본 소스와 배포 기준선의 인계는 [Phase 0 closeout](docs/PHASE-0-CLOSEOUT.md)에 기록한다.
-
-**다음 단계 제안: Phase 1 — The First Garden.** 기존 시각 품질을 유지하면서 작은 환경 편집과 슬라임의 가시적 반응으로 제작의 재미를 검증한다. 상세 범위와 헌법은 사용자 검토 전이며, Phase 1 구현은 아직 승인되지 않았다.
-
-## Start here
-
-| 문서 | 역할 |
+| 먼저 읽을 문서 | 내용 |
 |---|---|
-| [AGENTS.md](AGENTS.md) | Codex 및 코딩 에이전트 작업 지침 |
-| [Phase 1](docs/PHASE-1.md) | 다음 단계 제안: 가설, 헌법, 최소 범위, 완료 기준 |
-| [Phase 0 closeout](docs/PHASE-0-CLOSEOUT.md) | 종료 기록 및 소스 인계 Gate 0 |
-| [Constitution](docs/CONSTITUTION.md) | Phase 0의 역사적 구현 원칙 |
-| [Phase 0](docs/PHASE-0.md) | 구현 범위, 순서, 완료 기준 |
-| [Art direction](docs/ART-DIRECTION.md) | 오브젝트, 구도, 재질, 시각 검증 |
-| [References](docs/REFERENCES.md) | fuzzwaa 제작 기법 및 원문 링크 |
-| [Roadmap](docs/ROADMAP.md) | 비구속적 확장 가능성 |
-| [Narrative](docs/NARRATIVE.md) | 비구속적 스토리 후보 |
+| [플레이 규칙](docs/PHASE-1.md) | 첫 1분, 소재, 배치, 반응, 완료 기준 |
+| [개발 명세](docs/PHASE-1-IMPLEMENTATION.md) | 상태·명령, 입력, 렌더링, 시계와 구현 순서 |
+| [사용자 시나리오와 인수 테스트](docs/PHASE-1-ACCEPTANCE.md) | 자동 검사와 브라우저 검수 절차, 판정 방법 |
+| [결과 양식](spec/phase1/results.md) | 제품 검증 시 복사해 채울 기록표 |
+| [AGENTS.md](AGENTS.md) | 개발 인계 지침 |
 
-Phase 0 문서들은 당시의 계약으로 보존한다. Phase 1은 승인 시 PHASE-1.md가 해당 단계 구현 계약이 된다. 로드맵 및 서사는 구현 요구사항이 아니다.
+Node 22 이상에서 아래 명령으로 기획의 규칙 검사를 실행한다. 추가 의존성은 없다.
 
-## Long-term concept
+```sh
+node --test spec/phase1/contract.test.mjs
+```
 
-판타지 생물을 생태학적으로 해석하고, 고객 의뢰에 맞춰 비바리움을 제작·육성·납품하는 마법 공방 게임을 탐색한다. 마나와 마법, 생물 교배 및 변이 거래, 세계 창조와 엔딩 이후 샌드박스는 장기 후보이다. 각 챕터는 독립적인 가치와 중단 가능 지점을 갖도록 한다. 세부 기획은 향후 검증에 따라 수정한다.
+제품 코드에 같은 검사를 연결하는 방법과 배포 메시로 좌표를 다시 확인하는 명령은 [인수 테스트](docs/PHASE-1-ACCEPTANCE.md)에 있다.
 
-## Implementation handoff
+## 이전 단계와 장기 방향
 
-Codex는 AGENTS.md, Phase 0 closeout, Phase 1 제안을 먼저 읽는다. 우선 원본 소스 위치, 빌드/에셋 생성 절차와 공개 기준선을 정리한다. 사용자 승인 이후에만 Phase 1 스파이크를 별도 개발 브랜치에서 시작한다. 배포 전용 브랜치와 공개 Phase 0 URL을 변경하지 않는다.
+[Phase 0](docs/PHASE-0.md)와 [당시 헌법](docs/CONSTITUTION.md)은 단일 실시간 3D 장면을 만들 때의 기록이다. [아트 디렉션](docs/ART-DIRECTION.md)과 [레퍼런스](docs/REFERENCES.md)는 소재·구도·검증의 배경을 제공한다.
+
+판타지 생물을 생태학적으로 해석하고 고객 의뢰에 맞춰 비바리움을 제작·육성·납품하는 마법 공방을 탐색한다. 마나, 변이 거래, 세계 창조와 엔딩 이후 샌드박스는 장기 후보다. [로드맵](docs/ROADMAP.md)과 [서사](docs/NARRATIVE.md)의 구상은 Phase 1 범위에 포함되지 않는다.

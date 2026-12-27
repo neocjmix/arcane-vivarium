@@ -4,12 +4,18 @@
 
 ## 확인된 기준선
 
-- 기획 기준: [Phase 0](PHASE-0.md), [Constitution](CONSTITUTION.md), [Art direction](ART-DIRECTION.md). 초기 소스 시작점으로 알려진 기획 커밋 [e0020b0](https://github.com/neocjmix/arcane-vivarium/commit/e0020b001992504a5fd5a66648b7e53998b30e80).
-- 공개 주소(기존 공개/게시 기록): [Living Jar](https://living-jar-production.up.railway.app/).
-- GitHub에서 직접 확인한 배포 브랜치: `living-jar-web`, 조회 당시 HEAD [6a7ebdd](https://github.com/neocjmix/arcane-vivarium/commit/6a7ebddfa84be1745bb2b8f1a7a5cd8bcfe4d92a). 해당 커밋은 줌/회전 최적화 및 터치 WebKit 프레임 개선을 명시한다. 실제 배포와 동일 커밋인지 별도 확인 필요.
-- 배포 HTML에서 확인: 드래그 회전, 휠/핀치 확대, 짧은 터치로 초점 지정, 유리의 길게 누르기/문지르기, 관찰 모드(결로/렌즈 흐림 토글), 초기 시점 복귀, 키보드 조작, 정원 투어 UI.
-- 이전 작업 보고(이번 문서 작성 시 직접 재검증하지 않음): Python과 Three.js/WebGL2/GLSL, 절차 생성 및 Poly Haven CC0 에셋, 맞춤 셰이딩, 물/유리 굴절, 슬라임 흔적, 물방울/파문, 모바일 조작. 공개 데모에서 약 42초 투어, 관찰 모드, 초기 구도 복귀 정상이라는 보고 및 공개 영상 디코딩 정상 보고.
+- 기획 기준은 [Phase 0](PHASE-0.md), [Constitution](CONSTITUTION.md), [Art direction](ART-DIRECTION.md). 초기 기획 커밋 [e0020b0](https://github.com/neocjmix/arcane-vivarium/commit/e0020b001992504a5fd5a66648b7e53998b30e80).
+- 공개 주소는 [Living Jar](https://living-jar-production.up.railway.app/).
+- GitHub에서 직접 확인한 배포 브랜치는 `living-jar-web`, 조회 당시 HEAD [6a7ebdd](https://github.com/neocjmix/arcane-vivarium/commit/6a7ebddfa84be1745bb2b8f1a7a5cd8bcfe4d92a). 해당 커밋은 줌/회전 최적화 및 터치 WebKit 프레임 개선을 명시한다. 실제 배포와 동일 커밋인지 별도 확인 필요.
+- 배포 HTML에서 확인한 입력은 드래그 회전, 휠/핀치 확대, 짧은 터치로 초점 지정, 유리의 길게 누르기/문지르기, 관찰 모드(결로/렌즈 흐림 토글), 초기 시점 복귀, 키보드 조작, 정원 투어 UI다.
+- 이전 작업 기록에는 Python과 Three.js/WebGL2/GLSL, 절차 생성 및 Poly Haven CC0 에셋, 맞춤 셰이딩, 물/유리 굴절, 슬라임 흔적, 물방울/파문, 모바일 조작이 포함된다. 공개 데모에서 약 42초 투어, 관찰 모드, 초기 구도 복귀 정상이라는 보고 및 공개 영상 디코딩 정상 보고가 있다.
 - 개발 소스/빌드 설정/에셋 생성 파이프라인의 **정확한 최종 위치와 커밋은 미확인**. GitHub `main`은 조회 시점 기획 문서만 있었고 `living-jar-web`은 별도 히스토리의 배포용 결과물이다. 번들 재구성은 기본 경로가 아니다.
+
+## 2026-12-27 기획 검증에서 추가로 확인한 내용
+
+- GitHub의 세 브랜치 main, living-jar-web, planning/phase-1-first-garden을 확인했다. 개발 원본은 이 세 곳에서 찾지 못했다. 배포 브랜치는 [정적 빌드로 시작한 별도 이력](https://github.com/neocjmix/arcane-vivarium/commit/7e30a87a26ac992cf2653448e70ff9253f0137f3)이다.
+- 공개 페이지는 HTTP 200을 반환했고 실행된 JS 파일명이 배포 커밋의 `index-yxu8mkVm.js`와 일치했다. 배포 전체의 바이트 동일성은 확인하지 않았다. 클라우드 Chrome에서 WebGL이 비활성화되어 3D 장면을 다시 감상하거나 성능을 측정하지 못했다.
+- 배포 번들과 지형 파일을 읽어 고정된 슬라임 경로, 투어, 메시 구조와 편집용 좌표를 조사했다. [계산 방법과 한계](PHASE-1-ACCEPTANCE.md)를 참고한다. 이 검사로 원본 재현 빌드와 실기기 검수를 대체할 수 없다.
 
 ## Phase 1 Gate 0 — 소스 복구 및 동결
 
@@ -21,4 +27,4 @@ Codex의 Phase 0 작업 공간에서 아래를 확인하고 증거를 남긴다.
 - [ ] 동일 기준 카메라/해상도/렌더 설정/기기에서 기본 장면 스크린샷, 시점 변화, 줌/초점, 슬라임 움직임, 투어/관찰 모드, 데스크톱 및 iOS 계열 터치 입력, FPS/프레임 시간 및 로딩 상태를 측정한다. 가능한 환경에서만 검증하고 미검증 여부 명시.
 - [ ] 원본 source baseline을 버전 관리하고 이후 실험 빌드의 URL/브랜치를 분리한다. 소스 이관의 위치와 방법은 기존 작업 트리를 확인하고 결정한다.
 
-원본 소스가 없는 경우, 코드 재작성·엔진 교체·프로덕션 역직렬화에 착수하지 말고 소스 소재/복구 옵션과 비용을 사용자에게 보고한다. 과거 공개를 이유로 모든 품질/성능/라이선스 게이트가 통과했다고 추정하지 않는다.
+원본 소스가 없는 경우, 코드 재작성·엔진 교체·배포 결과물의 소스 대체에 착수하지 말고 소스 소재/복구 옵션과 비용을 사용자에게 보고한다. 과거 공개를 이유로 모든 품질/성능/라이선스 게이트가 통과했다고 추정하지 않는다.

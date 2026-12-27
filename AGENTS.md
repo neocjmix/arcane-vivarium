@@ -1,9 +1,9 @@
-# Agent instructions
+# Arcane Vivarium 개발 인계
 
-Read README.md, docs/PHASE-0-CLOSEOUT.md, docs/PHASE-1.md, docs/CONSTITUTION.md, docs/PHASE-0.md, docs/ART-DIRECTION.md and docs/REFERENCES.md before work. docs/ROADMAP.md and docs/NARRATIVE.md are non-binding exploration only.
+Phase 0는 2026-12-27에 종료됐다. Phase 1 작업은 README.md → docs/PHASE-1.md → docs/PHASE-1-IMPLEMENTATION.md → docs/PHASE-1-ACCEPTANCE.md 순서로 읽고 시작한다. docs/PHASE-0-CLOSEOUT.md와 docs/ART-DIRECTION.md는 소스·에셋·품질 기준선에 사용한다. 초기 Phase 0 계약은 당시 범위에만 적용된다. 장기 로드맵과 서사는 참고 자료다.
 
-Current state: Phase 0 is closed by the owner as of 2026-12-27. Phase 1 — The First Garden is a proposal awaiting the owner's scope approval. During preparation, inspect and document the original Phase 0 development workspace, source commit, build and asset pipeline, baseline evidence, and any known gaps (Gate 0). Do not reconstruct from the deployment bundle. Do not modify or replace the existing public release, rewrite Git history, publish, or begin Phase 1 gameplay implementation before scope approval.
-
-After approval: implement only the agreed Phase 1 slice in docs/PHASE-1.md. Start with the reproducible Phase 0 baseline, then one movable object spike, edit loop, minimal slime response, and validation/polish gates. Use the existing source/rendering stack and existing assets wherever feasible. Do not add features or broad frameworks to compensate for weak visuals. If source or rendering constraints make the slice infeasible, stop and present alternatives rather than rewriting by default.
-
-Keep render state separate from authoritative editable scene state only as needed. Maintain the Phase 0 visual standard, interaction behavior, and performance baseline; compare actual fixed-view browser captures and movement after each material change. Record the real device/browser, resolution, frame times/FPS and known limitations; never claim visual verification based on code alone. Use licensed assets only and record source, license, author and modifications. Maintain reproducible build/run commands, decision log and validation evidence in the repo. Prefer small commits and a separate preview. Ask before altering scope, changing engines, making paid/external commitments, publishing or touching the public deployment. Korean project documentation; code identifiers in English.
+1. `node --test spec/phase1/contract.test.mjs`로 규칙과 시나리오를 재현한다. spec/phase1/reference.mjs는 독립적인 참조 모델이다. 제품 판정에는 실제 앱의 동작을 노출한 어댑터를 사용한다.
+2. 기존 Living Jar 개발 작업 공간에서 미커밋 변경과 에셋을 보존한 채 원본 소스·잠금 파일·빌드·라이선스 기록을 확인한다. 공개용 living-jar-web은 정적 빌드다. 이 브랜치의 배포 파일을 직접 편집하거나 구현 작업으로 덮어쓰지 않는다. 기획과 원본 소스의 이력이 다르면 필요한 문서와 검사만 개발 브랜치에서 통합한다.
+3. G0~G4 순서로 진행한다. 첫 렌더링 작업은 작은 돌 B→F→제거와 정적 캐시 갱신이다. 기존 엔진, 단일 병, 슬라임 경로와 투어를 유지한다. 원본 소스가 없으면 가능한 독립 검증을 끝내고 실제 통합에 필요한 자료를 명시한다.
+4. 한국어 문서와 영어 코드 식별자를 사용한다. 변경을 작은 단위로 나누고 에셋 출처·저자·라이선스·가공 내역을 기록한다. 허가 없이 외부 창작물의 에셋이나 코드를 복제하지 않는다.
+5. 실제 브라우저의 고정 시점 캡처, 동작 영상, 기기·설정별 성능, 알려진 결함을 남긴다. 미실행 항목은 미검증으로 기록한다. 기존 URL 교체, 공개 게시, 유료 계약은 별도 요청 범위다.
