@@ -2,32 +2,31 @@
 
 > 작은 마법 비바리움에서 시작해 하나의 세계를 창조하는 게임.
 
-## Current milestone: Phase 0 — Living Jar
+## Phase 1 — The First Garden
 
-**Minimal Scope, Extreme Fidelity.**
+한 병에서 이끼·작은 돌·어린 고사리를 놓고 옮기고 다시 감상한다. 첫 배치 후 스스로 또 꾸미는지 확인한다. 기존 슬라임과 투어는 유지하며 장기 플레이 방식은 열어 둔다.
 
-첫 릴리즈는 게임 MVP가 아니다. 실사 매크로 사진에 가까운 미니어처 비바리움을 브라우저에서 실시간으로 렌더링하는 단일 장면의 비주얼 데모다. 평범한 유리병, 이끼, 흙, 바위, 작은 생물 하나에 집중한다.
+2026-12-27 · Phase 0 종료. Phase 1 개발 명세와 참조 모델을 준비했다. 이 브랜치에는 기획과 검증 도구가 있다. 원본 앱 소스의 위치와 재현 빌드는 [인계 목록](docs/PHASE-0-CLOSEOUT.md)에서 추적한다. [Living Jar 공개 데모](https://living-jar-production.up.railway.app/)는 Phase 0 버전이다.
 
-현재 상태: 기획 및 구현 디렉션 완료, 코드/에셋 구현 전. 엔진 미정.
-
-## Start here
-
-| 문서 | 역할 |
+| 먼저 읽을 문서 | 내용 |
 |---|---|
-| [AGENTS.md](AGENTS.md) | Codex 및 코딩 에이전트 작업 지침 |
-| [Constitution](docs/CONSTITUTION.md) | Phase 0의 구속적 원칙 |
-| [Phase 0](docs/PHASE-0.md) | 구현 범위, 순서, 완료 기준 |
-| [Art direction](docs/ART-DIRECTION.md) | 오브젝트, 구도, 재질, 시각 검증 |
-| [References](docs/REFERENCES.md) | fuzzwaa 제작 기법 및 원문 링크 |
-| [Roadmap](docs/ROADMAP.md) | 비구속적 확장 가능성 |
-| [Narrative](docs/NARRATIVE.md) | 비구속적 스토리 후보 |
+| [Codex 구현 프롬프트](docs/PHASE-1-CODEX.md) | 기존 Living Jar 개발 작업 공간에서 구현을 시작할 때 사용 |
+| [플레이 규칙](docs/PHASE-1.md) | 첫 1분, 편집 범위, 보류 사항, 완료 기준 |
+| [개발 명세](docs/PHASE-1-IMPLEMENTATION.md) | 상태·명령, 입력, 렌더링, 시계와 구현 순서 |
+| [사용자 시나리오와 인수 테스트](docs/PHASE-1-ACCEPTANCE.md) | 자동 검사와 브라우저 검수 절차, 판정 방법 |
+| [결과 양식](spec/phase1/results.md) | 제품 검증 시 복사해 채울 기록표 |
+| [AGENTS.md](AGENTS.md) | 개발 인계 지침 |
 
-현재 구현의 기준은 Constitution과 Phase 0이다. 로드맵 및 서사는 구현 요구사항이 아니다.
+Node 22.12 이상에서 아래 명령으로 기획의 규칙 검사를 실행한다. 추가 의존성은 없다.
 
-## Long-term concept
+```sh
+node --test spec/phase1/contract.test.mjs
+```
 
-판타지 생물을 생태학적으로 해석하고, 고객 의뢰에 맞춰 비바리움을 제작·육성·납품하는 마법 공방 게임을 탐색한다. 마나와 마법, 생물 교배 및 변이 거래, 세계 창조와 엔딩 이후 샌드박스는 장기 후보이다. 각 챕터는 독립적인 가치와 중단 가능 지점을 갖도록 한다. 세부 기획은 향후 검증에 따라 수정한다.
+제품 코드에 같은 검사를 연결하는 방법과 배포 메시로 배치 영역을 다시 확인하는 명령은 [인수 테스트](docs/PHASE-1-ACCEPTANCE.md)에 있다.
 
-## Implementation handoff
+## 이전 단계와 장기 방향
 
-Codex는 AGENTS.md부터 읽고 환경 및 에셋 확보 가능성을 조사한 뒤 Phase 0 구현에 착수한다. 정적 장면의 실제 렌더링 품질부터 검증하고 생물 움직임과 카메라 조작을 추가한다. 미래 게임 시스템은 구현하지 않는다. 실행/빌드 방법과 검증 결과는 구현 과정에서 추가한다.
+[Phase 0](docs/PHASE-0.md)와 [당시 헌법](docs/CONSTITUTION.md)은 단일 실시간 3D 장면을 만들 때의 기록이다. [아트 디렉션](docs/ART-DIRECTION.md)과 [레퍼런스](docs/REFERENCES.md)는 소재·구도·검증의 배경을 제공한다.
+
+판타지 생물을 생태학적으로 해석하고 고객 의뢰에 맞춰 비바리움을 제작·육성·납품하는 마법 공방을 탐색한다. 마나, 변이 거래, 세계 창조와 엔딩 이후 샌드박스는 장기 후보다. [로드맵](docs/ROADMAP.md)과 [서사](docs/NARRATIVE.md)의 구상은 Phase 1 범위에 포함되지 않는다.
