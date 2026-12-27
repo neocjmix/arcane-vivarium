@@ -1,15 +1,19 @@
 // Run from repository root. Set GARDEN_ADAPTER to test a real implementation.
+import points from './anchors.json' with {type:'json'}
+import ground from './ground.json' with {type:'json'}
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 const target = process.env.GARDEN_ADAPTER
-const { initial, step, isTap, response, hint } = await import(
+const { initial, step, isTap, contents, pick } = await import(
   target ? pathToFileURL(resolve(target)).href : './reference.mjs')
 console.log('Target:', target || 'reference model only')
-const slots = [...'ABCDEFGH']
+const {A,B,C,D,E,F,G,H} = points
+const keys = ['A','B','C','D','E','F','G','H']
+const grid = ground.rows.flatMap(([v,lo,hi]) =>
+  Array.from({length:hi-lo+1},(_,i)=>({u:lo+i,v})))
 const kinds = ['moss','rock','fern']
-const sorted = items => items.map(p => p.slot + ':' + p.kind).sort()
 function send(state, event, code = 'OK') {
   const before = structuredClone(state)
   const out = step(state, event)
@@ -21,19 +25,19 @@ function run(s, ...events) {
   for (const e of events) s = send(s, Array.isArray(e) ? e : [e])
   return s
 }
-const put = (kind, slot) => [['add',kind],['preview',slot],'place']
+const put = (kind, at) => [['add',kind],['preview',at],'place']
 const edit = () => run(initial(), 'edit')
-const garden = () => run(edit(), ...put('moss','A'), ...put('fern','E'), 'apply')
+const garden = () => run(edit(), ...put('moss',A), ...put('fern',E), 'apply')
 
 test('U01 · first placement, visibility and publication', () => {
   const s = initial()
   assert.deepEqual(s, {view:'look',committed:[],draft:null,op:null,modal:null,nextId:1,lens:false})
-  const p = run(s,'edit',['add','moss'],['preview','A'])
-  assert.equal(p.op.target, 'A')
+  const p = run(s,'edit',['add','moss'],['preview',A])
+  assert.deepEqual(p.op.target, A)
   assert.deepEqual([p.draft,p.committed],[[],[]])
   assert.deepEqual(send(p,['apply'],'BUSY'),p)
   const d = run(p,'place')
-  assert.deepEqual(d.draft,[{id:1,kind:'moss',slot:'A'}])
+  assert.deepEqual(d.draft,[{id:1,kind:'moss',at:A}])
   assert.deepEqual(d.committed,[])
   assert.deepEqual(send(d,['place'],'BUSY'),d)
   const done = run(d,'apply')
@@ -43,44 +47,43 @@ test('U01 · first placement, visibility and publication', () => {
 })
 
 test('U02 · invalid target revokes earlier preview, never the source', () => {
-  const s = run(garden(),'edit',['select','A'],['preview','B'])
-  for (const [slot, code] of [['E','OCCUPIED'],['A','SAME'],['G','KIND'],[null,'OUTSIDE']]) {
-    const bad = send(s,['preview',slot],code)
+  const s = run(garden(),'edit',['select',1],['preview',B])
+  for (const [at, code] of [[E,'TOO_CLOSE'],[A,'SAME'],[null,'OUTSIDE'],[{u:0,v:0},'OUTSIDE'],
+      [{u:B.u+0.1,v:B.v},'OUTSIDE'],[{u:NaN,v:0},'OUTSIDE']]) {
+    const bad = send(s,['preview',at],code)
     assert.equal(bad.op.target,null)
     assert.deepEqual(send(bad,['place'],'NO_TARGET'),bad)
     assert.deepEqual(run(bad,'cancel').draft,s.committed)
-    assert.deepEqual(run(bad,['preview','B'],'place').draft[0],{id:1,kind:'moss',slot:'B'})
+    assert.deepEqual(run(bad,['preview',B],'place').draft[0],{id:1,kind:'moss',at:B})
   }
   assert.deepEqual(send(s,['delete'],'BUSY'),s)
-  assert.deepEqual(send(edit(),['select','F'],'EMPTY'),edit())
+  assert.deepEqual(send(edit(),['select',6],'EMPTY'),edit())
 })
 
 test('U03 · move preserves ID and a rejected command cannot duplicate or delete it', () => {
-  const s = run(garden(),'edit',['select','A'],['preview','B'])
+  const s = run(garden(),'edit',['select',1],['preview',B])
   for (const c of ['apply','discard','reset','delete','tour','home','lens','edit'])
     assert.deepEqual(send(s,[c],'BUSY'),s)
   const d = run(s,'place')
   assert.equal(d.nextId,3)
-  assert.deepEqual(d.draft,[{id:1,kind:'moss',slot:'B'},{id:2,kind:'fern',slot:'E'}])
+  assert.deepEqual(d.draft,[{id:1,kind:'moss',at:B},{id:2,kind:'fern',at:E}])
   assert.deepEqual(run(d,'apply').committed,d.draft)
 })
 
-test('U04 · all compatible positions full versus global cap, move at six', () => {
+test('U04 · six identical materials, moves and removals still work', () => {
   let s = edit()
-  for (const x of 'ABCD') s = run(s,...put('moss',x))
-  assert.deepEqual(send(s,['add','moss'],'NO_SLOT'),s)
-  s = run(s,...put('fern','E'),...put('fern','F'))
+  for (const x of [A,B,C,D,E,F]) s = run(s,...put('moss',x))
   for (const kind of kinds) assert.deepEqual(send(s,['add',kind],'FULL'),s)
-  const d = run(s,['select','E'],['preview','G'],'place',['select','F'],'delete',...put('rock','H'))
+  const d = run(s,['select',5],['preview',G],'place',['select',6],'delete',...put('rock',H))
   assert.equal(d.draft.length,6)
-  assert.equal(d.draft.find(p => p.slot === 'G').id,5)
-  assert.equal(d.draft.find(p => p.slot === 'H').id,7)
+  assert.deepEqual(d.draft.find(p => p.id === 5).at,G)
+  assert.deepEqual(d.draft.find(p => p.id === 7).at,H)
   assert.ok(!d.draft.some(p => p.id === 6))
 })
 
 test('U05 · cancel operation, discard all, close unchanged, allocate fresh IDs', () => {
   const c = garden()
-  const s = run(c,'edit',...put('rock','H'),['select','A'],['preview','C'],'escape')
+  const s = run(c,'edit',...put('rock',H),['select',1],['preview',C],'escape')
   assert.equal(s.draft.length,3)
   const q = run(s,'escape')
   assert.equal(q.modal,'discard')
@@ -91,8 +94,8 @@ test('U05 · cancel operation, discard all, close unchanged, allocate fresh IDs'
   assert.equal(d.view,'look')
   assert.equal(d.nextId,4)
   assert.deepEqual(run(c,'edit','discard'),c)
-  assert.deepEqual(run(c,'edit',['select','A'],['preview','B'],'place',
-    ['select','B'],['preview','A'],'place','escape'),c)
+  assert.deepEqual(run(c,'edit',['select',1],['preview',B],'place',
+    ['select',1],['preview',A],'place','escape'),c)
 })
 
 test('U06 · reset only edits the draft, camera never resets the garden', () => {
@@ -132,138 +135,106 @@ test('U08 · pointer boundaries and stale gestures', () => {
     assert.equal(isTap({...p,...diff}),false)
 })
 
-test('U09 · reaction matrix and time boundaries across two cycles', () => {
-  const spans = [[0,1600],[5400,8500],[11700,13200],[22400,24100]]
-  const moss = [...'ABCD'].map((slot,i) => ({id:i+1,kind:'moss',slot}))
-  for (let i=0;i<4;i++) for (const [mate,pose] of [[null,'lean'],['rock','settle'],['fern','rise']]) {
-    const items = mate ? [...moss,{id:5,slot:slots[i+4],kind:mate}] : moss
-    for (const base of [39800,79600]) {
-      const a = base + spans[i][0], b = base + spans[i][1]
-      for (const t of [a-1,b,b+1]) assert.equal(response(items,t),null)
-      for (const [t,w] of [[a,0],[(3*a+b)/4,.5],[(a+b)/2,1],[b-1,Math.sin(Math.PI/(b-a))**2]]) {
-        const r = response(items,t)
-        assert.equal(r.slot,slots[i])
-        assert.equal(r.pose,pose)
-        assert.ok(Math.abs(r.weight-w)<1e-8)
-        assert.equal(response(items.filter(p=>p.slot!==slots[i]),t),null)
-      }
-    }
+test('U09 · only applied material enters the composition, never position or scenery', () => {
+  const p = run(edit(), ['add','fern'], ['preview',A])
+  const d = run(p,'place')
+  for (const s of [initial(), p, d]) assert.deepEqual(contents(s),[])
+  const c = run(d,'apply')
+  const expected = [{id:1,kind:'fern'}]
+  assert.deepEqual(contents(c),expected)
+  const gone = run(c,'edit',['select',1],'delete')
+  assert.deepEqual(contents(gone),expected)
+  assert.deepEqual(contents(run(gone,'apply')),[])
+  assert.deepEqual(contents(run(gone,'discard','confirm')),expected)
+})
+
+test('U10 · exact spacing and single-step movement, no type-specific positions', () => {
+  const index = new Set(grid.map(p=>p.u+','+p.v))
+  const start = grid.find(p=>[1,13,14].every(n=>index.has((p.u+n)+','+p.v)))
+  assert.ok(start,'reference terrain must allow spacing checks')
+  const right = n => ({u:start.u+n,v:start.v})
+  for (const k of kinds) {
+    const d = run(edit(),...put(k,start),['add',k])
+    send(d,['preview',right(13)],'TOO_CLOSE')
+    assert.deepEqual(run(d,['preview',right(14)],'place').draft[1].at,right(14))
+    const m = run(d,'cancel',['select',1],['preview',right(1)],'place')
+    assert.deepEqual(m.draft,[{id:1, kind:k, at:right(1)}])
   }
-  assert.equal(response(moss,0).weight,0)
-  for (const t of [17000,29000,35000,39799]) assert.equal(response(moss,t),null)
 })
 
-test('U10 · preview, move, deletion and last moss removal change only committed reactions', () => {
-  const c = garden()
-  const d = run(c,'edit',['select','A'],['preview','B'],'place')
-  assert.equal(response(d.committed,800).pose,'rise')
-  const m = run(d,'apply')
-  assert.equal(response(m.committed,800),null)
-  assert.equal(response(m.committed,6950).pose,'lean')
-  const x = run(m,'edit',['select','B'],'delete','apply')
-  assert.deepEqual(sorted(x.committed),['E:fern'])
-  for (let t=0;t<39800;t+=10) assert.equal(response(x.committed,t),null)
-})
-
-// Independent oracle: enumerate final slot assignments, then exercise actual commands.
-// Skip the UI here. Its gesture routing and rendering are covered by the manual suite.
-test('U11 · every legal layout × every add, move, delete destination', () => {
-  let layouts=0, probes=0, accepted=0
-  const canUse = (kind,x) => kind === 'rock' || (kind === 'moss' ? 'ABCD' : 'EFGH').includes(x)
-  for (let n=0;n<3**8;n++) {
-    let q=n
-    const items=[]
-    for (const [i,x] of slots.entries()) {
-      const k = q%3
-      q = Math.floor(q/3)
-      if(k) items.push({id:i+1,kind:k===1?'rock':(i<4?'moss':'fern'),slot:x})
-    }
-    if (items.length>6) continue
-    layouts++
-    const freeze = list => Object.freeze(list.map(p=>Object.freeze({...p})))
-    const d = Object.freeze({...initial(),view:'edit',committed:freeze(items),draft:freeze(items),nextId:9})
-    const taken = new Set(items.map(p=>p.slot))
-    for (const p of items) {
-      const sel = step(d,['select',p.slot])
-      assert.equal(sel.code,'OK')
-      const del = step(sel.state,['delete'])
-      assert.equal(del.code,'OK')
-      assert.deepEqual(del.state.draft,items.filter(a=>a!==p))
-      assert.deepEqual(del.state.committed,items)
+test('U11 · all terrain samples plus holes, then each sample with a neighbour', () => {
+  assert.equal(ground.step,.01)
+  const index = new Set(grid.map(p=>p.u+','+p.v))
+  assert.equal(index.size,grid.length)
+  assert.ok(grid.length>keys.length)
+  assert.deepEqual(Object.keys(points).sort(),keys)
+  for (const [i,p] of Object.values(points).entries()) {
+    assert.ok(index.has(p.u+','+p.v))
+    for (const q of Object.values(points).slice(i+1))
+      assert.ok(Math.hypot(p.u-q.u,p.v-q.v)>=14)
+  }
+  const us = grid.map(p=>p.u), vs = grid.map(p=>p.v)
+  const bounds = [Math.min(...us)-1,Math.max(...us)+1,Math.min(...vs)-1,Math.max(...vs)+1]
+  let probes=0, valid=0
+  for (const k of kinds) {
+    const start=run(edit(),['add',k])
+    const withOne=run(edit(),...put('rock',A),['add',k])
+    for (let v=bounds[2];v<=bounds[3];v++) for (let u=bounds[0];u<=bounds[1];u++) {
+      const at={u,v}, inside=index.has(u+','+v)
+      const preview=step(start,['preview',at])
+      assert.equal(preview.code,inside?'OK':'OUTSIDE')
+      assert.deepEqual(preview.state.op.target,inside?at:null)
       probes++
-      accepted++
-    }
-    for (const source of [...kinds.map(kind=>({id:null,kind})),...items]) {
-      const {id,kind,slot} = source
-      const start = step(d,id===null?['add',kind]:['select',slot])
-      const gate = id!==null?'OK':items.length===6?'FULL':
-        slots.some(x=>!taken.has(x)&&canUse(kind,x))?'OK':'NO_SLOT'
-      assert.equal(start.code,gate)
-      if (gate!=='OK') {
-        assert.deepEqual(start.state,d)
-        continue
-      }
-      for (const x of slots) {
-        probes++
-        const expected = slot===x?'SAME':taken.has(x)?'OCCUPIED':!canUse(kind,x)?'KIND':'OK'
-        const p = step(start.state,['preview',x])
-        assert.equal(p.code,expected)
-        assert.deepEqual(p.state.draft,items)
-        assert.equal(p.state.op.target,expected==='OK'?x:null)
-        const out = step(p.state,['place'])
-        assert.deepEqual(out.state.committed,items)
-        if (expected!=='OK') {
-          assert.equal(out.code,'NO_TARGET')
-          assert.deepEqual(out.state,p.state)
-        } else {
-          accepted++
-          const next = id===null?[...items,{kind,id:9,slot:x}]:items.map(a=>a.id===id?{...a,slot:x}:a)
-          assert.equal(out.code,'OK')
-          assert.equal(out.state.op,null)
-          assert.equal(out.state.nextId,id===null?10:9)
-          assert.deepEqual(out.state.draft,next)
-          assert.deepEqual(step(out.state,['apply']).state.committed,next)
-        }
-      }
+      if (!inside) continue
+      const out=step(preview.state,['place'])
+      assert.equal(out.code,'OK')
+      assert.deepEqual(out.state.draft,[{id:1,kind:k,at}])
+      assert.deepEqual(out.state.committed,[])
+      const nearby=step(withOne,['preview',at])
+      const near=Math.hypot(u-A.u,v-A.v)<14
+      assert.equal(nearby.code,near?'TOO_CLOSE':'OK')
+      assert.deepEqual(nearby.state.op.target,near?null:at)
+      probes++
+      valid++
     }
   }
-  assert.equal(layouts,5281)
-  console.log({layouts,probes,accepted})
+  assert.equal(valid,3*grid.length)
+  console.log({terrainPoints:grid.length, probes, valid})
 })
 
-test('U12 · closest changed reaction, immediate peak and wraparound', () => {
-  const a = garden().committed
-  const both = run(garden(),'edit',...put('moss','B'),'apply').committed
-  assert.deepEqual(hint([],both,0),{slot:'A',waitMs:800})
-  assert.deepEqual(hint([],both,800),{slot:'A',waitMs:0})
-  assert.deepEqual(hint([],both,801),{slot:'B',waitMs:6149})
-  assert.deepEqual(hint([],both,39799),{slot:'A',waitMs:801})
-  assert.deepEqual(hint(a,both,39800),{slot:'B',waitMs:6950})
-  const b = a.map(p=>p.kind==='fern'?{...p,kind:'rock'}:p)
-  assert.deepEqual(hint(a,b,900),{slot:'A',waitMs:39700})
-  assert.equal(hint(a,[],0),null)
-  assert.equal(hint(a,a.map(p=>({...p,id:p.id+10})),0),null)
+test('U12 · CSS-pixel radius, deterministic tie and no jumping past a blocked point', () => {
+  const at=(p,x,y)=>({...p,x,y})
+  const touch={x:50,y:50}
+  assert.equal(pick([at(A,62.001,50)],touch),null)
+  assert.deepEqual(pick([at(B,62,50)],touch),B)
+  const first=[A,B].sort((a,b)=>a.v-b.v || a.u-b.u)[0]
+  for (const list of [[at(B,49,50),at(A,51,50)],[at(A,51,50),at(B,49,50)]])
+    assert.deepEqual(pick(list,touch),first)
+  const p=pick([at(A,50,50),at(B,52,50)],touch)
+  send(run(garden(),'edit',['add','rock']),['preview',p],'TOO_CLOSE')
+  assert.equal(pick([],touch),null)
+  assert.equal(pick([at({u:0,v:0},50,50)],touch),null)
 })
 
-test('U13 · two gardens from the same materials, no replacements', () => {
-  const a = run(edit(),...put('moss','A'),...put('moss','B'),...put('rock','E'),...put('fern','F'),'apply')
-  const b = run(a,'edit',...[...'ABEF'].flatMap((slot,i)=>[
-    ['select',slot],['preview','CDHG'[i]],'place']),'apply')
-  assert.deepEqual(b.committed.map(p=>p.id),a.committed.map(p=>p.id))
+test('U13 · recompose the same four items without consuming them', () => {
+  const a=run(edit(),...put('moss',A),...put('moss',B),...put('rock',E),...put('fern',F),'apply')
+  const b=run(a,'edit',...[C,D,H,G].flatMap((at,i)=>[
+    ['select',i+1],['preview',at],'place']),'apply')
+  assert.deepEqual(b.committed.map(p=>p.at),[C,D,H,G])
+  assert.deepEqual(contents(a),[{id:1,kind:'moss'},{id:2,kind:'moss'},
+    {id:3,kind:'rock'},{id:4,kind:'fern'}])
+  assert.deepEqual(contents(b),contents(a))
   assert.equal(b.nextId,a.nextId)
-  const sample = s => [800,6950,12450,23250].map(t=>response(s.committed,t)?.pose ?? null)
-  assert.deepEqual(sample(a),['settle','rise',null,null])
-  assert.deepEqual(sample(b),[null,null,'rise','settle'])
 })
 
 test('U14 · missing or stale item cannot change another item', () => {
-  const d = run(garden(),'edit',['select','A'])
-  for (const op of [{id:999,kind:'moss',target:'B'}, {id:2,kind:'moss',target:null}]) {
-    for (const c of [['preview','C'],['place'],['delete']]) {
+  const d = run(garden(),'edit',['select',1])
+  for (const op of [{id:999,kind:'moss',target:B}, {id:2,kind:'moss',target:null}]) {
+    for (const c of [['preview',C],['place'],['delete']]) {
       const repaired = send({...d,op},c,'MISSING')
       assert.deepEqual(repaired,{...d,op:null})
     }
   }
-  const changed = {...d,op:null,draft:[{id:1,kind:'rock',slot:'A'},d.draft[1]]}
+  const changed = {...d,op:null,draft:[{id:1,kind:'rock',at:A},d.draft[1]]}
   assert.equal(run(changed,'discard').modal,'discard')
 })

@@ -1,15 +1,15 @@
 // Phase 0 기준 6a7ebdd / assets/index-yxu8mkVm.js. 장면 단위, 수직축 Y.
-// Node 22+ · node spec/phase1/check-terrain.mjs <assets-dir>
+// Node 22+ · node spec/phase1/check-terrain.mjs <assets-dir> [--write]
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { gunzipSync } from 'node:zlib'
 
-const dir = process.argv[2]
-assert(dir, 'Usage: node spec/phase1/check-terrain.mjs <assets-dir>')
-const points = JSON.parse(readFileSync(new URL('anchors.json', import.meta.url), 'utf8'))
-assert.deepEqual(points.map(p => p.slot).sort(), [...'ABCDEFGH'])
-const radius = 0.04
+const [dir, flag, ...extra] = process.argv.slice(2)
+assert(dir && dir !== '--write' && (flag === undefined || flag === '--write') && !extra.length,
+  'Usage: node spec/phase1/check-terrain.mjs <assets-dir> [--write]')
+const output = new URL('ground.json', import.meta.url)
+const scale = 100, radius = .04, clearance = .06
 
 // 각 성분은 바이트별로 분리된 차분 스트림. 위치와 삼각형 인덱스만 복원한다.
 function mesh(name) {
@@ -64,24 +64,44 @@ function surface({x,z}) {
   return {slopeDeg: Math.atan(Math.hypot(xy,zy)/xx)*180/Math.PI, relief: high-low}
 }
 
-// 삼각형의 XZ 투영까지 거리. 높이가 다른 잎도 장애물로 간주한다.
-function obstacle(p, {x,z,faces}) {
-  let min = Infinity
-  for (let i = 0; i < faces.length; i += 3) {
-    let lo = Infinity, hi = -Infinity
-    for (let k = 0; k < 3; k++) {
-      const a = faces[i+k], b = faces[i+(k+1)%3]
-      const dx = x[b]-x[a], dz = z[b]-z[a], u = p.x-x[a], v = p.z-z[a]
-      const cross = dx*v - dz*u
-      lo = Math.min(lo,cross)
-      hi = Math.max(hi,cross)
-      const t = Math.max(0,Math.min(1,(u*dx+v*dz)/(dx*dx+dz*dz || 1)))
-      min = Math.min(min, (u-t*dx)**2+(v-t*dz)**2)
-    }
-    if (lo > 0 || hi < 0) return 0
-  }
-  return Math.sqrt(min)
+// 격자 중심은 (u/100, v/100). 지면 반경에서 외곽 여유를 뺀다.
+const limit = Math.floor((bedRadius-clearance)*scale)
+const blocked = Array.from({length:2*limit+1}, () => new Uint8Array(2*limit+1))
+
+function dist2(x,z,ax,az,bx,bz) {
+  const dx = bx-ax, dz = bz-az, u = x-ax, v = z-az
+  const t = Math.max(0, Math.min(1, (u*dx+v*dz)/(dx*dx+dz*dz || 1)))
+  return (u-t*dx)**2 + (v-t*dz)**2
 }
+
+// 삼각형의 XZ 투영 경계를 여유 거리만큼 확장한 사각형 안에서만 검사한다.
+// 내부점은 세 외적의 부호가 같다. 변까지의 거리는 선·점으로 퇴화한 면도 처리한다.
+function excludeMesh({x,z,faces}) {
+  const first = n => Math.max(-limit, Math.ceil((n-clearance)*scale))
+  const last = n => Math.min(limit, Math.floor((n+clearance)*scale))
+  const r2 = clearance**2
+  for (let i = 0; i < faces.length; i += 3) {
+    const a = faces[i], b = faces[i+1], c = faces[i+2]
+    const ax = x[a], az = z[a], bx = x[b], bz = z[b], cx = x[c], cz = z[c]
+    const left = first(Math.min(ax,bx,cx)), right = last(Math.max(ax,bx,cx))
+    const top = first(Math.min(az,bz,cz)), bottom = last(Math.max(az,bz,cz))
+    for (let v = top; v <= bottom; v++) {
+      const row = blocked[v+limit], q = v/scale
+      for (let u = left; u <= right; u++) {
+        if (row[u+limit]) continue
+        const p = u/scale
+        const ab = (bx-ax)*(q-az)-(bz-az)*(p-ax)
+        const bc = (cx-bx)*(q-bz)-(cz-bz)*(p-bx)
+        const ca = (ax-cx)*(q-cz)-(az-cz)*(p-cx)
+        if (Math.min(ab,bc,ca) > 0 || Math.max(ab,bc,ca) < 0 ||
+            dist2(p,q,ax,az,bx,bz) < r2 || dist2(p,q,bx,bz,cx,cz) < r2 ||
+            dist2(p,q,cx,cz,ax,az) < r2) row[u+limit] = 1
+      }
+    }
+  }
+}
+excludeMesh(rock)
+excludeMesh(fern)
 
 // 39.8초 궤적의 이동 구간 7개를 각각 401점으로 표본화한다.
 const stops = [[-.117,.421],[.078,.464],[.008,.502],[-.112,.483],
@@ -99,26 +119,49 @@ const rim = Array.from({length:2048}, (_,i) => {
   const t = 2*Math.PI*i/2048, dz = .316*Math.sin(t)
   return {x:.486+.255*Math.cos(t)-.2*dz, z:.28+dz}
 })
-const nearest = (p,list) => Math.min(...list.map(q => Math.hypot(q.x-p.x,q.z-p.z)))
-const rows = points.map(p => {
-  const {x,y,z,slot} = p
-  assert([x,y,z].every(Number.isFinite), slot)
-  const bed = bedRadius-Math.hypot(x,z)
-  assert(bed >= radius, slot+' / bed')
-  const inside = Math.hypot((x-.486+.2*(z-.28))/.255,(z-.28)/.316) <= 1
-  const groundY = height(x,z)
-  return {slot, groundY, errorY: Math.abs(groundY-y), ...surface(p),
-    bed, rock:obstacle(p,rock), fern:obstacle(p,fern), pond:inside ? 0 : nearest(p,rim),
-    route:nearest(p,path), spacing:nearest(p,points.filter(q => q !== p))}
-})
-console.log('XZ 중심 거리. 수면 외곽·슬라임 중심선·경사·기복은 표본 근사값이다.')
-console.table(rows.map(row => Object.fromEntries(Object.entries(row)
-  .map(([k,v]) => [k,typeof v === 'number' ? +v.toFixed(6) : v]))))
-for (const row of rows) {
-  const {slot,errorY,slopeDeg,relief,bed,rock,fern,pond,route,spacing} = row
-  assert(errorY <= .00001, slot+' / height')
-  assert(slopeDeg <= 12 && relief <= .05, slot+' / surface')
-  assert(Math.min(bed,rock,fern,pond) >= radius, slot+' / obstacle')
-  assert(route >= .25 && spacing >= .14, slot+' / spacing')
+rim.push(rim[0])
+function near(x,z,line,distance) {
+  const r2 = distance**2
+  for (let i = 1; i < line.length; i++) {
+    const a = line[i-1], b = line[i]
+    if (dist2(x,z,a.x,a.z,b.x,b.z) < r2) return true
+  }
+  return false
 }
-console.log('8개 후보 수치 통과. 식생·몸체 변형·유리 굴절·가림·실제 접지는 렌더링 검증 필요.')
+
+function allowed(u,v) {
+  const x = u/scale, z = v/scale
+  if (blocked[v+limit][u+limit] || bedRadius-Math.hypot(x,z) < clearance) return false
+  if (Math.hypot((x-.486+.2*(z-.28))/.255,(z-.28)/.316) <= 1) return false
+  // 선분 근사 오차를 줄이려고 수면·중심선에 각각 작은 여유를 둔다.
+  // 최종 외곽과 슬라임 변형은 제품에서 재검증한다.
+  if (near(x,z,rim,clearance+.000001) || near(x,z,path,.25+.000004)) return false
+  const {slopeDeg, relief} = surface({x,z})
+  return slopeDeg <= 12 && relief <= .05
+}
+
+// 각 행의 연속 구간을 [v, uMin, uMax]로 저장하며 양쪽 끝을 포함한다.
+// 다른 배치물과의 거리 검사는 현재 편집 상태에 따라 별도로 실행한다.
+const rows = []
+let count = 0
+for (let v = -limit; v <= limit; v++) {
+  let start = null
+  for (let u = -limit; u <= limit+1; u++) {
+    if (u <= limit && allowed(u,v)) {
+      start ??= u
+      count++
+    } else if (start !== null) {
+      rows.push([v,start,u-1])
+      start = null
+    }
+  }
+}
+assert(count > 0, '배치 가능 영역 없음')
+const mask = {step:1/scale,rows}
+if (flag === '--write') {
+  const lines = rows.map(row => JSON.stringify(row)).join(',\n    ')
+  writeFileSync(output, `{\n  "step": ${mask.step},\n  "rows": [\n    ${lines}\n  ]\n}\n`)
+}
+assert.deepEqual(JSON.parse(readFileSync(output,'utf8')), mask, 'ground.json과 재계산 결과 불일치')
+console.log(`ground.json 검증 통과. ${count}개 점, ${rows.length}개 구간, ${new Set(rows.map(r => r[0])).size}개 행.`)
+console.log('식생·몸체 변형·유리 굴절·가림·실제 접지는 렌더링 검증 필요.')
