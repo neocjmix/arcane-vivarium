@@ -1,4 +1,15 @@
-# Arcane Vivarium 개발 인계
+# Arcane Vivarium 작업 인계
+
+## 작업 트랙 라우팅
+
+요청의 목적에 따라 트랙을 선택한다. 두 트랙을 한 태스크로 합치지 않는다.
+
+- **지속 게임 기획·시뮬레이션·서사·로직 검증:** [planning/README.md](planning/README.md) → [planning/QUEUE.md](planning/QUEUE.md) → [planning/CODEX.md](planning/CODEX.md) 및 최신 STATUS. 독립적인 기획 브랜치/worktree에서 작업한다. 헤드리스 실험·검증 도구 및 기획 구조의 재구성은 허용하되 제품/렌더링/앱 구현·에셋·배포 및 기존 Phase 0/1 구현 계약은 보호한다. 기존 장기 후보 ROADMAP/NARRATIVE와 연구 진입점의 정리는 이 트랙에서 가능하다. 실제 제품 통합은 별도 요청이 있을 때만 한다.
+- **Phase 1 제품 구현과 검수:** 아래 개발 인계 및 docs/PHASE-1-CODEX.md를 따른다. planning 트랙에서 탐색 중인 경제·의뢰·서사를 자동 구현하지 않는다.
+
+기획 연구의 검증은 가설·실행 모델·입력/버전·결과·근거·회귀 및 미검증 사항을 구분한다. 시뮬레이션 통과를 실제 게임의 재미나 시각적 품질 검증으로 표시하지 않는다.
+
+## Phase 1 개발 인계
 
 Phase 0는 2026-12-27에 종료됐다. Phase 1 작업은 README.md → docs/PHASE-1.md → docs/PHASE-1-IMPLEMENTATION.md → docs/PHASE-1-ACCEPTANCE.md 순서로 읽고 시작한다. docs/PHASE-0-CLOSEOUT.md와 docs/ART-DIRECTION.md는 소스·에셋·품질 기준선에 사용한다. 초기 Phase 0 계약은 당시 범위에만 적용된다. 장기 로드맵과 서사는 참고 자료다.
 
