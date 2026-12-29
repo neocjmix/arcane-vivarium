@@ -1,5 +1,15 @@
 # 기획 연구 체크포인트
 
+2026-12-30 (KST): 전체 벤치마크 corpus 수급·분석 구조와 로컬 CLI 준비. 기준 main: 42c396f652a4064be98048c1da71250c1abd6862.
+
+- H00: [공식 수급 경로 카탈로그](benchmarks/catalog.json) 60개 항목, 104개 route (기존 20종 전부, 비게임 1, 추가 식별 대기 2 포함). [작업/분류 문서](benchmarks/README.md), [전용 Codex 목표](benchmarks/CODEX.md), [증거 카드 양식](benchmarks/EVIDENCE-TEMPLATE.md). H00 전체는 미완료이며 공식 링크 확인과 실제 수급·구동을 구분한다.
+- 실행 `node planning/benchmarks/bench.mjs validate` (60/104 OK), `node --test planning/benchmarks/bench.test.mjs` (10/10 통과, mock ADB 포함), `node planning/benchmarks/bench.mjs doctor` (Node 24.24.0, Java runtime 21; adb/javac/apksigner/rea 미설치), plan dry-run 확인. 실제 APK 수급·REA·게임 구동은 미실행.
+- 다음 H00: 접근 가능한 공식 공개 소스/웹/무료 데모와 직접 관찰 가능한 루트부터 실행, 설치/구매/실기/권한은 승인 요청 목록에 모으고 막히지 않은 게임을 계속 분석. H01의 headless B0 연구는 별도 병렬 진행. 사용자 기기 접속/연구 원본 취득·업로드 없음. 기존 제품 구현 트랙 변경 없음.
+
+---
+
+## 이전 체크포인트
+
 2026-12-29 (KST): 사용자 요청에 따라 Forest Island를 일상 플레이의 1차 기준으로 선택했다. 이전 기준 커밋: 2e1ad2c68392b047d419a3d50f9a9620a8acb73c.
 
 - H00 부분 진전: [Forest Island 실제 시스템 조사](evidence/forest-island.md)와 [비교 기준선 B0](design/BASELINE.md) 추가. 최신 앱 설명 및 변경 기록, 초기 실제 플레이 자료, 후속 이용자 보고를 구분했다.

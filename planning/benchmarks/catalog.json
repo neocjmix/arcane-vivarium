@@ -1,0 +1,1657 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-30",
+  "games": [
+    {
+      "id": "forest-island",
+      "title": "Forest Island",
+      "priority": 0,
+      "axes": [
+        "cozy",
+        "economy",
+        "idle",
+        "collection",
+        "placement"
+      ],
+      "origin": [
+        "planning-H00",
+        "conversation-candidate"
+      ],
+      "status": "partial",
+      "routes": [
+        {
+          "kind": "android",
+          "url": "https://play.google.com/store/apps/details?id=com.Nanali.ForestIsland",
+          "packageId": "com.Nanali.ForestIsland",
+          "access": "free",
+          "verified": true
+        },
+        {
+          "kind": "ios",
+          "url": "https://apps.apple.com/app/id1581726035",
+          "access": "free",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "idle-planet-miner",
+      "title": "Idle Planet Miner",
+      "priority": 0,
+      "axes": [
+        "economy",
+        "prestige",
+        "unlock"
+      ],
+      "origin": [
+        "planning-H00"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "android",
+          "url": "https://play.google.com/store/apps/details?id=com.TironiumTech.IdlePlanetMiner",
+          "packageId": "com.TironiumTech.IdlePlanetMiner",
+          "access": "free",
+          "verified": true
+        },
+        {
+          "kind": "ios",
+          "url": "https://apps.apple.com/app/id1441880123",
+          "access": "free",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "cookie-clicker",
+      "title": "Cookie Clicker",
+      "priority": 0,
+      "axes": [
+        "economy",
+        "prestige",
+        "automation"
+      ],
+      "origin": [
+        "planning-H00"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "web",
+          "url": "https://orteil.dashnet.org/cookieclicker/",
+          "access": "free",
+          "verified": true
+        },
+        {
+          "kind": "steam",
+          "url": "https://store.steampowered.com/app/1454400/",
+          "access": "paid",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "cell-to-singularity",
+      "title": "Cell to Singularity",
+      "priority": 0,
+      "axes": [
+        "economy",
+        "prestige",
+        "unlock",
+        "collection"
+      ],
+      "origin": [
+        "planning-H00"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "steam",
+          "url": "https://store.steampowered.com/app/977400/",
+          "access": "free",
+          "verified": true
+        },
+        {
+          "kind": "android",
+          "url": "https://play.google.com/store/apps/details?id=com.computerlunch.evolution",
+          "packageId": "com.computerlunch.evolution",
+          "access": "free",
+          "verified": true
+        },
+        {
+          "kind": "ios",
+          "url": "https://apps.apple.com/app/id1327555461",
+          "access": "free",
+          "verified": true
+        },
+        {
+          "kind": "docs",
+          "url": "https://celltosingularity.com/faq/",
+          "access": "public",
+          "verified": true
+        },
+        {
+          "kind": "web",
+          "url": "https://celltosingularity.com/play/index.html",
+          "access": "unknown",
+          "verified": false,
+          "notes": "웹 실행 미확인"
+        }
+      ]
+    },
+    {
+      "id": "abyssrium",
+      "title": "AbyssRium (original)",
+      "priority": 0,
+      "axes": [
+        "cozy",
+        "economy",
+        "collection",
+        "view"
+      ],
+      "origin": [
+        "planning-H00",
+        "docs-references"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "android",
+          "url": "https://play.google.com/store/apps/details?id=com.idleif.abyssrium",
+          "packageId": "com.idleif.abyssrium",
+          "access": "free",
+          "verified": true
+        },
+        {
+          "kind": "ios",
+          "url": "https://apps.apple.com/app/id1068366937",
+          "access": "free",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "abyssrium-classic",
+      "title": "AbyssRium The Classic",
+      "priority": 1,
+      "axes": [
+        "cozy",
+        "economy",
+        "collection",
+        "view"
+      ],
+      "origin": [
+        "conversation-candidate"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "android",
+          "url": "https://play.google.com/store/apps/details?id=com.wemadeconnect.abyssclassic",
+          "packageId": "com.wemadeconnect.abyssclassic",
+          "access": "free",
+          "verified": true
+        },
+        {
+          "kind": "ios",
+          "url": "https://apps.apple.com/app/id6476528044",
+          "access": "free",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "insaniquarium",
+      "title": "Insaniquarium Deluxe",
+      "priority": 0,
+      "axes": [
+        "economy",
+        "collection",
+        "automation",
+        "objective"
+      ],
+      "origin": [
+        "note-2026-12-27",
+        "planning-H00",
+        "docs-references"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "steam",
+          "url": "https://store.steampowered.com/app/3320/",
+          "access": "paid",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "magic-research",
+      "title": "Magic Research",
+      "priority": 0,
+      "axes": [
+        "economy",
+        "unlock",
+        "narrative",
+        "reset"
+      ],
+      "origin": [
+        "planning-H00"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "web",
+          "url": "https://mcolotto.github.io/magic-research-demo/",
+          "access": "demo",
+          "verified": true
+        },
+        {
+          "kind": "android",
+          "url": "https://play.google.com/store/apps/details?id=com.mcolotto.magicresearch",
+          "packageId": "com.mcolotto.magicresearch",
+          "access": "demo",
+          "verified": true
+        },
+        {
+          "kind": "android",
+          "url": "https://play.google.com/store/apps/details?id=com.mcolotto.magicresearchfull",
+          "packageId": "com.mcolotto.magicresearchfull",
+          "access": "paid",
+          "verified": true
+        },
+        {
+          "kind": "ios",
+          "url": "https://apps.apple.com/app/id1671272877",
+          "access": "paid",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "spaceplan",
+      "title": "SPACEPLAN",
+      "priority": 0,
+      "axes": [
+        "economy",
+        "narrative",
+        "objective"
+      ],
+      "origin": [
+        "planning-H00"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "web",
+          "url": "https://jhollands.co.uk/spaceplan/",
+          "access": "prototype",
+          "verified": true,
+          "notes": "2016 웹 원형; 정식판과 분리"
+        },
+        {
+          "kind": "android",
+          "url": "https://play.google.com/store/apps/details?id=com.devolver.spaceplan",
+          "packageId": "com.devolver.spaceplan",
+          "access": "paid",
+          "verified": true
+        },
+        {
+          "kind": "ios",
+          "url": "https://apps.apple.com/app/id1200864554",
+          "access": "paid",
+          "verified": true
+        },
+        {
+          "kind": "docs",
+          "url": "https://www.devolverdigital.com/games/spaceplan",
+          "access": "public",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "strange-horticulture",
+      "title": "Strange Horticulture",
+      "priority": 0,
+      "axes": [
+        "orders",
+        "narrative",
+        "collection"
+      ],
+      "origin": [
+        "planning-H00"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "steam",
+          "url": "https://store.steampowered.com/app/1574580/",
+          "access": "paid",
+          "verified": true
+        },
+        {
+          "kind": "android",
+          "url": "https://play.google.com/store/apps/details?id=com.pid.strangehorticulture",
+          "packageId": "com.pid.strangehorticulture",
+          "access": "paid",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "travel-town",
+      "title": "Travel Town",
+      "priority": 1,
+      "axes": [
+        "merge",
+        "orders",
+        "economy"
+      ],
+      "origin": [
+        "note-2026-12-27"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "android",
+          "url": "https://play.google.com/store/apps/details?id=io.randomco.travel",
+          "packageId": "io.randomco.travel",
+          "access": "free",
+          "verified": true
+        },
+        {
+          "kind": "docs",
+          "url": "https://support.traveltowngame.com/hc/en-us/articles/4833678076434-What-are-Orders-in-Travel-Town",
+          "access": "public",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "gardenscapes",
+      "title": "Gardenscapes",
+      "priority": 2,
+      "axes": [
+        "puzzle",
+        "narrative",
+        "restoration"
+      ],
+      "origin": [
+        "note-2026-12-27"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "android",
+          "url": "https://play.google.com/store/apps/details?id=com.playrix.gardenscapes",
+          "packageId": "com.playrix.gardenscapes",
+          "access": "free",
+          "verified": true
+        },
+        {
+          "kind": "docs",
+          "url": "https://playrix.helpshift.com/hc/en/5-gardenscapes/faq/15571-about-the-game-how-to-play-gardenscapes/",
+          "access": "public",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "fishdom",
+      "title": "Fishdom",
+      "priority": 2,
+      "axes": [
+        "puzzle",
+        "collection",
+        "economy",
+        "placement"
+      ],
+      "origin": [
+        "note-2026-12-27"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "android",
+          "url": "https://play.google.com/store/apps/details?id=com.playrix.fishdomdd.gplay",
+          "packageId": "com.playrix.fishdomdd.gplay",
+          "access": "free",
+          "verified": true
+        },
+        {
+          "kind": "docs",
+          "url": "https://playrix.helpshift.com/hc/en/4-fishdom/faq/16092-aquariums-and-beauty/",
+          "access": "public",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "stardew-valley",
+      "title": "Stardew Valley",
+      "priority": 1,
+      "axes": [
+        "economy",
+        "automation",
+        "narrative",
+        "collection"
+      ],
+      "origin": [
+        "note-2026-12-27",
+        "docs-references"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "steam",
+          "url": "https://store.steampowered.com/app/413150/",
+          "access": "paid",
+          "verified": true
+        },
+        {
+          "kind": "android",
+          "url": "https://play.google.com/store/apps/details?id=com.chucklefish.stardewvalley",
+          "packageId": "com.chucklefish.stardewvalley",
+          "access": "paid",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "hay-day",
+      "title": "Hay Day",
+      "priority": 1,
+      "axes": [
+        "economy",
+        "orders",
+        "automation",
+        "placement"
+      ],
+      "origin": [
+        "note-2026-12-27"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "android",
+          "url": "https://play.google.com/store/apps/details?id=com.supercell.hayday",
+          "packageId": "com.supercell.hayday",
+          "access": "free",
+          "verified": true
+        },
+        {
+          "kind": "docs",
+          "url": "https://support.supercell.com/hay-day/ko/articles/edit-mode.html",
+          "access": "public",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "good-pizza",
+      "title": "Good Pizza, Great Pizza",
+      "priority": 1,
+      "axes": [
+        "orders",
+        "economy",
+        "automation",
+        "narrative"
+      ],
+      "origin": [
+        "note-2026-12-27"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "android",
+          "url": "https://play.google.com/store/apps/details?id=com.tapblaze.pizzabusiness",
+          "packageId": "com.tapblaze.pizzabusiness",
+          "access": "free",
+          "verified": true
+        },
+        {
+          "kind": "steam",
+          "url": "https://store.steampowered.com/app/770810/",
+          "access": "paid",
+          "verified": true
+        },
+        {
+          "kind": "docs",
+          "url": "https://www.goodpizzagreatpizza.com/press/",
+          "access": "public",
+          "verified": true,
+          "notes": "공식 press 자료"
+        }
+      ]
+    },
+    {
+      "id": "potion-craft",
+      "title": "Potion Craft",
+      "priority": 1,
+      "axes": [
+        "orders",
+        "crafting",
+        "economy"
+      ],
+      "origin": [
+        "note-2026-12-27"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "steam",
+          "url": "https://store.steampowered.com/app/1210320/",
+          "access": "paid",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "terrarium-builder",
+      "title": "Terrarium Builder",
+      "priority": 1,
+      "axes": [
+        "placement",
+        "view"
+      ],
+      "origin": [
+        "note-2026-12-27",
+        "docs-references"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "steam",
+          "url": "https://store.steampowered.com/app/2208300/",
+          "access": "demo",
+          "verified": true,
+          "notes": "공식 데모와 유료 본편 분리"
+        },
+        {
+          "kind": "steam",
+          "url": "https://store.steampowered.com/app/2208300/",
+          "access": "paid",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "tiny-glade",
+      "title": "Tiny Glade",
+      "priority": 1,
+      "axes": [
+        "placement",
+        "view"
+      ],
+      "origin": [
+        "note-2026-12-27",
+        "conversation-candidate"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "steam",
+          "url": "https://store.steampowered.com/app/2198150/",
+          "access": "demo",
+          "verified": true,
+          "notes": "공식 데모; 지역/환경 가용성 재확인"
+        },
+        {
+          "kind": "steam",
+          "url": "https://store.steampowered.com/app/2198150/",
+          "access": "paid",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "cloud-gardens",
+      "title": "Cloud Gardens",
+      "priority": 2,
+      "axes": [
+        "placement",
+        "ecology",
+        "puzzle"
+      ],
+      "origin": [
+        "note-2026-12-27"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "steam",
+          "url": "https://store.steampowered.com/app/1372320/",
+          "access": "paid",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "happy-home-paradise",
+      "title": "Animal Crossing: New Horizons — Happy Home Paradise",
+      "priority": 2,
+      "axes": [
+        "placement",
+        "orders",
+        "view"
+      ],
+      "origin": [
+        "note-2026-12-27"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "console",
+          "url": "https://animalcrossing.nintendo.com/new-horizons/happy-home-paradise/",
+          "access": "paid",
+          "verified": true,
+          "notes": "Switch 본편+유료 DLC 또는 적격 구독, 수동 관찰/영상"
+        }
+      ]
+    },
+    {
+      "id": "tiny-bookshop",
+      "title": "Tiny Bookshop",
+      "priority": 1,
+      "axes": [
+        "placement",
+        "economy",
+        "narrative"
+      ],
+      "origin": [
+        "note-2026-12-27"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "steam",
+          "url": "https://store.steampowered.com/app/2133760/",
+          "access": "demo",
+          "verified": true
+        },
+        {
+          "kind": "steam",
+          "url": "https://store.steampowered.com/app/2133760/",
+          "access": "paid",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "terrarium-tycoon",
+      "title": "Terrarium Tycoon",
+      "priority": 1,
+      "axes": [
+        "placement",
+        "orders",
+        "economy",
+        "ecology"
+      ],
+      "origin": [
+        "note-2026-12-27"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "steam",
+          "url": "https://store.steampowered.com/app/5502530/",
+          "access": "demo",
+          "verified": true,
+          "notes": "데모는 뷰어일 수 있음"
+        },
+        {
+          "kind": "steam",
+          "url": "https://store.steampowered.com/app/5502530/",
+          "access": "paid",
+          "verified": true
+        },
+        {
+          "kind": "docs",
+          "url": "https://mindengine.itch.io/terrarium-tycoon",
+          "access": "paid",
+          "verified": true,
+          "notes": "제작자 공식 다운로드 링크, 웹 플레이 아님"
+        }
+      ]
+    },
+    {
+      "id": "magic-exhibit",
+      "title": "Magic Exhibit",
+      "priority": 3,
+      "axes": [
+        "orders",
+        "ecology",
+        "economy"
+      ],
+      "origin": [
+        "note-2026-12-27"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "steam",
+          "url": "https://store.steampowered.com/app/5248090/",
+          "access": "unreleased",
+          "verified": true,
+          "notes": "출시일 미정; 공개 설명 조사/출시 모니터링만"
+        }
+      ]
+    },
+    {
+      "id": "aquarium-designer",
+      "title": "Aquarium Designer",
+      "priority": 1,
+      "axes": [
+        "orders",
+        "ecology",
+        "placement"
+      ],
+      "origin": [
+        "note-2026-12-27"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "steam",
+          "url": "https://store.steampowered.com/app/1339000/",
+          "access": "paid",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "aquarist",
+      "title": "Aquarist",
+      "priority": 1,
+      "axes": [
+        "orders",
+        "ecology",
+        "economy"
+      ],
+      "origin": [
+        "note-2026-12-27"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "steam",
+          "url": "https://store.steampowered.com/app/1584660/",
+          "access": "demo",
+          "verified": true,
+          "notes": "무료 별도 프롤로그 Aquarist - My First Job; 정식판과 구분"
+        },
+        {
+          "kind": "steam",
+          "url": "https://store.steampowered.com/app/1430760/",
+          "access": "paid",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "planet-zoo",
+      "title": "Planet Zoo",
+      "priority": 2,
+      "axes": [
+        "ecology",
+        "placement",
+        "automation"
+      ],
+      "origin": [
+        "note-2026-12-27"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "steam",
+          "url": "https://store.steampowered.com/app/703080/",
+          "access": "paid",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "megaquarium",
+      "title": "Megaquarium",
+      "priority": 2,
+      "axes": [
+        "ecology",
+        "economy",
+        "automation"
+      ],
+      "origin": [
+        "note-2026-12-27"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "steam",
+          "url": "https://store.steampowered.com/app/600480/",
+          "access": "paid",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "terra-nil",
+      "title": "Terra Nil",
+      "priority": 2,
+      "axes": [
+        "ecology",
+        "placement",
+        "puzzle"
+      ],
+      "origin": [
+        "note-2026-12-27"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "steam",
+          "url": "https://store.steampowered.com/app/1593030/",
+          "access": "paid",
+          "verified": true
+        },
+        {
+          "kind": "docs",
+          "url": "https://vfqd.itch.io/terra-nil",
+          "access": "prototype",
+          "verified": true,
+          "notes": "제작자 무료 초기 다운로드 프로토타입(Windows/macOS); 정식판과 구분"
+        },
+        {
+          "kind": "docs",
+          "url": "https://www.terranil.com/",
+          "access": "public",
+          "verified": true,
+          "notes": "현재 모바일 신판 수급 미확인"
+        }
+      ]
+    },
+    {
+      "id": "pocket-frogs",
+      "title": "Pocket Frogs",
+      "priority": 2,
+      "axes": [
+        "collection",
+        "mutation",
+        "breeding",
+        "economy"
+      ],
+      "origin": [
+        "docs-references",
+        "docs-roadmap"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "android",
+          "url": "https://play.google.com/store/apps/details?id=com.nimblebit.pocketfrogs",
+          "packageId": "com.nimblebit.pocketfrogs",
+          "access": "free",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "slime-rancher",
+      "title": "Slime Rancher",
+      "priority": 2,
+      "axes": [
+        "collection",
+        "ecology",
+        "economy"
+      ],
+      "origin": [
+        "docs-references"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "steam",
+          "url": "https://store.steampowered.com/app/433340/",
+          "access": "demo",
+          "verified": true
+        },
+        {
+          "kind": "steam",
+          "url": "https://store.steampowered.com/app/433340/",
+          "access": "paid",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "dungeon-meshi",
+      "title": "Dungeon Meshi (비게임 서사 레퍼런스)",
+      "priority": 3,
+      "axes": [
+        "narrative",
+        "ecology"
+      ],
+      "origin": [
+        "docs-references"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "docs",
+          "url": "https://delicious-in-dungeon.com/en/",
+          "access": "public",
+          "verified": true,
+          "notes": "비게임 서사 레퍼런스; 게임 구동/경제 분석 제외"
+        }
+      ]
+    },
+    {
+      "id": "adventure-capitalist",
+      "title": "AdVenture Capitalist",
+      "priority": 1,
+      "axes": [
+        "economy",
+        "automation",
+        "prestige"
+      ],
+      "origin": [
+        "conversation-candidate"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "steam",
+          "url": "https://store.steampowered.com/app/346900/",
+          "access": "free",
+          "verified": true,
+          "notes": "경쟁/이벤트 자동 플레이 제외"
+        }
+      ]
+    },
+    {
+      "id": "antimatter-dimensions",
+      "title": "Antimatter Dimensions",
+      "priority": 0,
+      "axes": [
+        "economy",
+        "prestige",
+        "automation",
+        "unlock"
+      ],
+      "origin": [
+        "conversation-candidate"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "source",
+          "url": "https://github.com/IvarK/AntimatterDimensionsSourceCode",
+          "access": "public",
+          "verified": true,
+          "notes": "MIT; 지정 커밋 LICENSE 재확인"
+        },
+        {
+          "kind": "android",
+          "url": "https://play.google.com/store/apps/details?id=kajfosz.antimatterdimensions",
+          "packageId": "kajfosz.antimatterdimensions",
+          "access": "free",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "a-dark-room",
+      "title": "A Dark Room",
+      "priority": 0,
+      "axes": [
+        "narrative",
+        "idle",
+        "unlock"
+      ],
+      "origin": [
+        "conversation-candidate"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "source",
+          "url": "https://github.com/doublespeakgames/adarkroom",
+          "access": "public",
+          "verified": true,
+          "notes": "MPL-2.0; 지정 커밋 LICENSE 재확인"
+        },
+        {
+          "kind": "web",
+          "url": "https://adarkroom.doublespeakgames.com/",
+          "access": "free",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "universal-paperclips",
+      "title": "Universal Paperclips",
+      "priority": 1,
+      "axes": [
+        "economy",
+        "automation",
+        "narrative"
+      ],
+      "origin": [
+        "conversation-candidate"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "web",
+          "url": "https://decisionproblem.com/paperclips/index2.html",
+          "access": "free",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "candy-box-2",
+      "title": "Candy Box 2",
+      "priority": 1,
+      "axes": [
+        "economy",
+        "narrative",
+        "unlock"
+      ],
+      "origin": [
+        "conversation-candidate"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "source",
+          "url": "https://candybox2.github.io/source_code.html",
+          "access": "public",
+          "verified": true,
+          "notes": "GPLv3; 공식 코드 페이지, Git clone 대상 아님"
+        },
+        {
+          "kind": "web",
+          "url": "https://candybox2.github.io/",
+          "access": "free",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "increlution",
+      "title": "Increlution",
+      "priority": 1,
+      "axes": [
+        "economy",
+        "reset",
+        "automation"
+      ],
+      "origin": [
+        "conversation-candidate"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "steam",
+          "url": "https://store.steampowered.com/app/1593350/",
+          "access": "paid",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "rustys-retirement",
+      "title": "Rusty's Retirement",
+      "priority": 1,
+      "axes": [
+        "cozy",
+        "economy",
+        "idle",
+        "automation"
+      ],
+      "origin": [
+        "conversation-candidate"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "steam",
+          "url": "https://store.steampowered.com/app/2666510/",
+          "access": "paid",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "grimoire",
+      "title": "Grimoire Incremental",
+      "priority": 0,
+      "axes": [
+        "economy",
+        "unlock",
+        "narrative"
+      ],
+      "origin": [
+        "conversation-candidate"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "android",
+          "url": "https://play.google.com/store/apps/details?id=com.dragonmegaliths.grimoire",
+          "packageId": "com.dragonmegaliths.grimoire",
+          "access": "free",
+          "verified": true
+        },
+        {
+          "kind": "ios",
+          "url": "https://apps.apple.com/app/id1618966147",
+          "access": "free",
+          "verified": true
+        },
+        {
+          "kind": "docs",
+          "url": "https://dragonmegaliths.com/games/grimoire",
+          "access": "public",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "egg-inc",
+      "title": "Egg, Inc.",
+      "priority": 1,
+      "axes": [
+        "economy",
+        "automation",
+        "prestige"
+      ],
+      "origin": [
+        "conversation-candidate"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "android",
+          "url": "https://play.google.com/store/apps/details?id=com.auxbrain.egginc",
+          "packageId": "com.auxbrain.egginc",
+          "access": "free",
+          "verified": true
+        },
+        {
+          "kind": "ios",
+          "url": "https://apps.apple.com/app/id993492744",
+          "access": "free",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "terrarium-garden-idle",
+      "title": "Terrarium: Garden Idle",
+      "priority": 0,
+      "axes": [
+        "cozy",
+        "economy",
+        "idle",
+        "collection"
+      ],
+      "origin": [
+        "conversation-candidate"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "android",
+          "url": "https://play.google.com/store/apps/details?id=sk.phx.terrarium",
+          "packageId": "sk.phx.terrarium",
+          "access": "free",
+          "verified": true
+        },
+        {
+          "kind": "ios",
+          "url": "https://apps.apple.com/app/id1401837582",
+          "access": "free",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "magic-research-2",
+      "title": "Magic Research 2",
+      "priority": 1,
+      "axes": [
+        "economy",
+        "unlock",
+        "narrative",
+        "reset"
+      ],
+      "origin": [
+        "conversation-candidate"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "web",
+          "url": "https://mcolotto.github.io/magic-research-demo/magic-research-2/",
+          "access": "demo",
+          "verified": true
+        },
+        {
+          "kind": "android",
+          "url": "https://play.google.com/store/apps/details?id=com.mcolotto.magicresearchtwodemo",
+          "packageId": "com.mcolotto.magicresearchtwodemo",
+          "access": "demo",
+          "verified": true
+        },
+        {
+          "kind": "android",
+          "url": "https://play.google.com/store/apps/details?id=com.mcolotto.magicresearchtwo",
+          "packageId": "com.mcolotto.magicresearchtwo",
+          "access": "paid",
+          "verified": true
+        },
+        {
+          "kind": "ios",
+          "url": "https://apps.apple.com/app/id6478566840",
+          "access": "paid",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "house-flipper",
+      "title": "House Flipper",
+      "priority": 2,
+      "axes": [
+        "orders",
+        "placement",
+        "economy"
+      ],
+      "origin": [
+        "conversation-candidate"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "steam",
+          "url": "https://store.steampowered.com/app/613100/",
+          "access": "paid",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "unpacking",
+      "title": "Unpacking",
+      "priority": 2,
+      "axes": [
+        "placement",
+        "narrative",
+        "view"
+      ],
+      "origin": [
+        "conversation-candidate"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "steam",
+          "url": "https://store.steampowered.com/app/1135690/",
+          "access": "paid",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "spiritfarer",
+      "title": "Spiritfarer",
+      "priority": 2,
+      "axes": [
+        "narrative",
+        "orders",
+        "economy"
+      ],
+      "origin": [
+        "conversation-candidate"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "steam",
+          "url": "https://store.steampowered.com/app/972660/",
+          "access": "paid",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "wilmot-works-it-out",
+      "title": "Wilmot Works It Out",
+      "priority": 2,
+      "axes": [
+        "puzzle",
+        "placement",
+        "narrative"
+      ],
+      "origin": [
+        "conversation-candidate"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "steam",
+          "url": "https://store.steampowered.com/app/2060590/",
+          "access": "paid",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "shelldiver",
+      "title": "Shelldiver",
+      "priority": 1,
+      "axes": [
+        "economy",
+        "unlock",
+        "cozy"
+      ],
+      "origin": [
+        "conversation-candidate"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "steam",
+          "url": "https://store.steampowered.com/app/3862670/",
+          "access": "paid",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "cast-n-chill",
+      "title": "Cast n Chill",
+      "priority": 1,
+      "axes": [
+        "cozy",
+        "economy",
+        "idle"
+      ],
+      "origin": [
+        "conversation-candidate"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "steam",
+          "url": "https://store.steampowered.com/app/3483740/",
+          "access": "paid",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "tiny-pasture",
+      "title": "Tiny Pasture",
+      "priority": 1,
+      "axes": [
+        "cozy",
+        "idle",
+        "collection"
+      ],
+      "origin": [
+        "conversation-candidate"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "steam",
+          "url": "https://store.steampowered.com/app/3167550/",
+          "access": "paid",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "moon-sweepers",
+      "title": "Moon Sweepers",
+      "priority": 3,
+      "axes": [
+        "economy",
+        "automation",
+        "orders"
+      ],
+      "origin": [
+        "conversation-candidate"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "steam",
+          "url": "https://store.steampowered.com/app/5335510/",
+          "access": "paid",
+          "verified": true,
+          "notes": "멀티플레이 자동조작 금지; 공개 자료/허용된 로컬 모드"
+        }
+      ]
+    },
+    {
+      "id": "potato-please",
+      "title": "Potato Please",
+      "priority": 3,
+      "axes": [
+        "economy",
+        "automation",
+        "orders"
+      ],
+      "origin": [
+        "conversation-candidate"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "steam",
+          "url": "https://store.steampowered.com/app/5266240/",
+          "access": "paid",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "planet-evolution",
+      "title": "Planet Evolution",
+      "priority": 3,
+      "axes": [
+        "economy",
+        "idle",
+        "unlock"
+      ],
+      "origin": [
+        "conversation-candidate"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "android",
+          "url": "https://play.google.com/store/apps/details?id=com.leekandribsgames.planetevolution",
+          "packageId": "com.leekandribsgames.planetevolution",
+          "access": "free",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "save-the-earth-idle",
+      "title": "Save The Earth Idle & Clicker",
+      "priority": 3,
+      "axes": [
+        "economy",
+        "idle",
+        "unlock"
+      ],
+      "origin": [
+        "conversation-candidate"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "android",
+          "url": "https://play.google.com/store/apps/details?id=com.NIVO.SavingEarth",
+          "packageId": "com.NIVO.SavingEarth",
+          "access": "free",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "idle-world",
+      "title": "Idle World!",
+      "priority": 3,
+      "axes": [
+        "candidate"
+      ],
+      "origin": [
+        "conversation-candidate"
+      ],
+      "status": "identity-pending",
+      "routes": [
+        {
+          "kind": "identify",
+          "access": "unknown",
+          "verified": false,
+          "notes": "Aviador/ InMobile의 Idle World(com.aviadorapps.idleuniverse)는 공식 확인되지만 Homa의 Idle World!와 동일한지 미확인; 원 후보 특정 후 추가."
+        }
+      ]
+    },
+    {
+      "id": "super-planet-life",
+      "title": "Super Planet Life",
+      "priority": 3,
+      "axes": [
+        "economy",
+        "narrative",
+        "unlock"
+      ],
+      "origin": [
+        "conversation-candidate"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "web",
+          "url": "https://www.planetlife.space/mobile",
+          "access": "free",
+          "verified": true,
+          "notes": "공식 모바일 페이지에 웹 플레이 링크; 실행/판본 확인"
+        },
+        {
+          "kind": "docs",
+          "url": "https://www.northplay.co/project/planet-life",
+          "access": "public",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "doodle-god-idle",
+      "title": "Doodle God Idle / Grow Planet (제목 식별 필요)",
+      "priority": 3,
+      "axes": [
+        "candidate"
+      ],
+      "origin": [
+        "conversation-candidate"
+      ],
+      "status": "identity-pending",
+      "routes": [
+        {
+          "kind": "identify",
+          "access": "unknown",
+          "verified": false,
+          "notes": "JoyBits Doodle God 공식 제품은 확인되지만 Idle/Grow Planet 표제와 일치 미확인; 후보를 서로 합치지 않음."
+        }
+      ]
+    },
+    {
+      "id": "idle-iktah",
+      "title": "Idle Iktah",
+      "priority": 3,
+      "axes": [
+        "economy",
+        "automation",
+        "crafting",
+        "narrative"
+      ],
+      "origin": [
+        "conversation-candidate"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "android",
+          "url": "https://play.google.com/store/apps/details?id=games.grounded.idleiktah",
+          "packageId": "games.grounded.idleiktah",
+          "access": "free",
+          "verified": true
+        },
+        {
+          "kind": "docs",
+          "url": "https://grounded.games/idle_iktah.html",
+          "access": "public",
+          "verified": true,
+          "notes": "무료 데스크톱도 제공, 개발자 링크 따라 확인"
+        }
+      ]
+    },
+    {
+      "id": "kittens-game",
+      "title": "Kittens Game",
+      "priority": 3,
+      "axes": [
+        "economy",
+        "unlock",
+        "automation"
+      ],
+      "origin": [
+        "conversation-candidate"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "web",
+          "url": "https://kittensgame.com/web/",
+          "access": "free",
+          "verified": true,
+          "notes": "공개 웹 플레이, OSS 라이선스 가정 금지"
+        }
+      ]
+    },
+    {
+      "id": "fish-farm-3",
+      "title": "Fish Farm 3",
+      "priority": 3,
+      "axes": [
+        "collection",
+        "breeding",
+        "economy",
+        "ecology"
+      ],
+      "origin": [
+        "conversation-candidate"
+      ],
+      "status": "unresearched",
+      "routes": [
+        {
+          "kind": "android",
+          "url": "https://play.google.com/store/apps/details?id=com.bitbros.android.fishfarm3.googleplay",
+          "packageId": "com.bitbros.android.fishfarm3.googleplay",
+          "access": "free",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

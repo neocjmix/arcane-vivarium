@@ -6,7 +6,7 @@
 
 | 작업 | 시작 위치 |
 |---|---|
-| **지속 기획·시뮬레이션 연구** — 인크리멘털 경제, 의뢰, 배치/감상, 서사 및 논리 검증 | [기획 연구실](planning/README.md) · [Forest Island 비교 기준선](planning/design/BASELINE.md) · [검증 큐](planning/QUEUE.md) · [Codex 꾸준 모드 프롬프트](planning/CODEX.md) |
+| **지속 기획·시뮬레이션 연구** — 인크리멘털 경제, 의뢰, 배치/감상, 서사 및 논리 검증 | [기획 연구실](planning/README.md) · [Forest Island 비교 기준선](planning/design/BASELINE.md) · [검증 큐](planning/QUEUE.md) · [벤치마크 corpus/수급 자동화](planning/benchmarks/README.md) · [Codex 꾸준 모드 프롬프트](planning/CODEX.md) |
 | **Phase 1 제품 구현** — 기존 Living Jar의 편집과 감상 검증 | 아래 Phase 1 계약 및 구현 프롬프트 |
 
 기획 연구는 별도의 작업 브랜치/worktree에서 진행한다. 기존 3D 엔진, 렌더링, 에셋, 정적 배포와 Phase 1 구현 계약을 수정하는 작업이 아니다. 기획 연구의 채택 결과는 자동으로 제품 구현에 반영하지 않는다.

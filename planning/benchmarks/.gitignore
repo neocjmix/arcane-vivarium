@@ -1,0 +1,10 @@
+# No benchmark raw artifacts or per-device/private logs in Git.
+local/
+cache/
+artifacts/
+*.apk
+*.apks
+*.aab
+*.ipa
+*.har
+*.hprof
